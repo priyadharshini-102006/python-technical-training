@@ -1,0 +1,23 @@
+setA={10,20,30,40}
+setB={30,40,50,60}
+setA.add(70)
+setA.update([80,90])
+print("added:",setA)
+setA.remove(20)
+print("removed value:",setA)
+setA.discard(100)
+print("discard value:",setA)
+setA.copy()
+setB.copy()
+setB.pop()
+print("pop value:",setB)
+
+print("union:",setA|setB)
+print("intersection:",setA&setB)
+print("diffrences:",setA-setB)
+print("symmetric diffrences",setA^setB)
+print("subset:",setA.issubset(setB))
+print("superset:",setB.issuperset(setA))
+print("disjoint:",setA.isdisjoint(setB))
+print("length setA:",len(setA))
+print("copy:",setA.copy())
