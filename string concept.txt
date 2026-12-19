@@ -1,0 +1,374 @@
+#1remove all vowels
+str="mysore"
+string=[]
+for i in str:
+    if i.lower() not in"aeiou":
+        string.append(i)
+print(string)
+
+#2ASCII value of each chatracter
+str="python"
+sum=0
+for i in str:
+    s=ord(i)
+    sum+=s
+if sum%4==0 and sum%5==0:
+    print("it is disible by 4 and 5")
+else:
+    print("NA")
+
+
+#3reverse the string
+str="Bangalore"
+str1=[]
+for i in range(len(str)-1,-1,-1):
+    str1.append(str[i])
+print("".join(str1))
+
+
+#4string is palindrome
+Str6="programing"
+S=Str6[::-1]
+if Str6==S:
+    print("palindrome")
+else:
+    print("not palindrome")
+
+
+#5countr string and vowels in string
+str="technology"
+count=0
+cc=0
+for i in str:
+    if i.lower() in "aeiou":
+        count+=1
+    else:
+        cc+=1
+print(count)
+print(cc)
+
+#6non repeating  character in string
+str="develper"
+for i in str:
+    if str.count(i)==1:
+        print(i)
+        break
+
+
+#7replacing occurrence in string
+str="karnataka"
+str1=""
+for i in str:
+    if i =="a":
+        str1=str1+"@"
+    else:
+        str1=str1+i
+print(str1)
+
+#8covert into uppercase and reverse the result
+A="learning"
+B="abcdefghijklmnopqrstuvwxyz"
+C="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+upper=""
+for i in A:
+    for j in range(len(B)):
+        if i==B[j]:
+            upper=upper+C[j]
+str=[]
+for k in range(len(upper) -1,-1,-1):
+    str.append(upper[k])
+print("".join(str))
+
+
+#9check two string anagram
+l="listen"
+s="silent"
+if len(l)!=len(s):
+    print("not a anagram")
+for i in l:
+    if i not in s:
+        print(" not a anagram")
+        break
+else:
+    print("anagram")
+
+#10extract all digit from string
+a="abc123xyz456"
+total=0
+num=0
+for i in a:
+    if '0'<=i<='9':
+        num=ord(i)-ord('0')
+        total+=num
+print(total)
+
+#11most frequency charcter
+s = "management"
+max_count = 0
+result = ""
+for i in s:
+    count = 0
+    for j in s:
+        if i == j:
+            count += 1
+    if count > max_count:
+        max_count = count
+        result = i
+    elif count == max_count:
+        if i < result:
+            result = i
+print(result)
+
+
+#12remove duplicates
+s = "Mississippi"
+result = ""
+for i in s:
+    if i not in result:
+        result = result + i
+print(result)
+
+#13check string conyain only unique charcter
+s = "Programming"
+flag = 0
+for i in range(len(s)):
+    for j in range(i + 1, len(s)):
+        if s[i] == s[j]:
+            flag = 1
+if flag == 0:
+    print("All characters are unique")
+else:
+    print("Characters are not unique")
+
+
+#14extract number anf find sum
+s = "hello123world456"
+num = ""
+total = 0
+for i in s:
+    if i >= '0' and i <= '9':
+        num = num + i
+    else:
+        if num != "":
+            total = total + int(num)
+            num = ""
+if num != "":
+    total = total + int(num)
+print(total)
+
+
+#15reverse word
+s = "Hello World from Java"
+words = s.split()
+result = ""
+for i in range(len(words)-1, -1, -1):
+    result = result + words[i] + " "
+print(result)
+
+#16lenght of longest substring without repeating charcters
+s = "abcabcbb"
+maximum = 0
+for i in range(len(s)):
+    temp = ""
+    for j in range(i, len(s)):
+        if s[j] in temp:
+            break
+        else:
+            temp = temp + s[j]
+    if len(temp) > maximum:
+        maximum = len(temp)
+print(maximum)
+
+#17string is alphanumeric
+s = "abcd1234"
+flag = 0
+for i in s:
+    if not (('a' <= i <= 'z') or ('A' <= i <= 'Z') or ('0' <= i <= '9')):
+        flag = 1
+if flag == 0:
+    print("Alphanumeric")
+else:
+    print("Not alphanumeric")
+
+#18replace spaces with underscore
+s = "open ai chat"
+result = ""
+for i in s:
+    if i == " ":
+        result = result + "_"
+    else:
+        result = result + i
+print(result)
+
+#19Count the occurrence of each character
+s = "statistics"
+for i in range(len(s)):
+    count = 0
+    if s[i] not in s[:i]:
+        for j in s:
+            if s[i] == j:
+                count = count + 1
+
+        print(s[i], "=", count)
+
+
+#20toggles the case each charecter
+s = "AbCdeF"
+result = ""
+for i in s:
+    if 'a' <= i <= 'z':
+        result = result + chr(ord(i) - 32)
+    elif 'A' <= i <= 'Z':
+        result = result + chr(ord(i) + 32)
+    else:
+        result = result + i
+print(result)
+
+
+#21Find the smallest and largest substring of length 3
+s = "welcometojava"
+small = s[0:3]
+large = s[0:3]
+for i in range(1, len(s)-2):
+    sub = s[i:i+3]
+    if sub < small:
+        small = sub
+    if sub > large:
+        large = sub
+print("Smallest:", small)
+print("Largest:", large)
+
+#22Check whether a string starts with a vowel and ends with a consonant
+s = "Abcdef"
+first = s[0].lower()
+last = s[-1].lower()
+if first in "aeiou" and last not in "aeiou":
+    print("Valid")
+else:
+    print("Not valid")
+
+#23Separate letters and numbers
+s = "level12345"
+letters = ""
+numbers = ""
+for i in s:
+    if '0' <= i <= '9':
+        numbers = numbers + i
+    else:
+        letters = letters + i
+print("Letters:", letters)
+print("Numbers:", numbers)
+
+#24Find all substrings of 'abc'
+s = "abc"
+for i in range(len(s)):
+    for j in range(i+1, len(s)+1):
+        print(s[i:j])
+
+#25Shift all characters by 2 positions in ASCII
+s = "HelloWorld"
+result = ""
+for i in s:
+    result = result + chr(ord(i) + 2)
+print(result)
+
+#26Reverse odd-index strings and add each pair
+input_list = ["12345", "67890", "45678", "13579"]
+output_list = []
+for i in range(0, len(input_list), 2):
+    s = input_list[i]
+    rev = ""
+    for j in range(len(input_list[i+1])-1, -1, -1):
+        rev = rev + input_list[i+1][j]
+    total = int(s) + int(rev)
+    result = str(total)
+    if len(result) > 5:
+        result = result[:5]
+    output_list.append(result)
+print(output_list)
+
+#27Multiply even-index strings by 2 and reverse odd-index strings
+input_list = ["123", "456", "789", "321"]
+output_list = []
+for i in range(0, len(input_list), 2):
+    num = int(input_list[i]) * 2
+    even = str(num)
+    odd = ""
+    for j in range(len(input_list[i+1])-1, -1, -1):
+        odd = odd + input_list[i+1][j]
+    result = even + odd
+    if len(result) > 6:
+        result = result[-6:]
+    output_list.append(result)
+print(output_list)
+
+#28Create a string chain based on the previous string
+arr = ["hello", "world", "code", "java"]
+result = [arr[0]]
+for i in range(1, len(arr)):
+    prev = result[i-1]
+    current = arr[i]
+    last = prev[-1]
+    if last in "aeiou":
+        current = current + str(len(prev))
+    elif last.isalpha():
+        current = str(len(current)) + current
+    elif last.isdigit():
+        rev = ""
+        for j in range(len(current)-1, -1, -1):
+            rev = rev + current[j]
+        current = rev
+    result.append(current)
+print(result)
+
+#29Daily Temperatures
+temperatures = [73, 74, 75, 71, 69, 72, 76, 73]
+result = []
+for i in range(len(temperatures)):
+    count = 0
+    for j in range(i+1, len(temperatures)):
+        if temperatures[j] > temperatures[i]:
+            count = j - i
+            break
+    result.append(count)
+print(result)
+
+#30Append or prepend the length based on index
+input_list = ["123", "4567", "890", "12345"]
+output_list = []
+for i in range(len(input_list)):
+    s = input_list[i]
+    n = str(len(s))
+    if i % 2 == 0:
+        result = s + n
+    else:
+        result = n + s
+    if len(result) > 5:
+        result = result[:5]
+    output_list.append(result)
+print(output_list)
+
+#31Replace characters at given indices
+s = "hello"
+indices = [1, 3]
+replacement = "*"
+result = ""
+for i in range(len(s)):
+    if i in indices:
+        result = result + replacement
+    else:
+        result = result + s[i]
+print(result)
+
+#32Interleave two lists
+arr1 = ["a", "b", "c"]
+arr2 = ["1", "2", "3", "4"]
+result = []
+i = 0
+while i < len(arr1) or i < len(arr2):
+    if i < len(arr1):
+        result.append(arr1[i])
+    if i < len(arr2):
+        result.append(arr2[i])
+    i = i + 1
+print(result)
